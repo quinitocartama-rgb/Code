@@ -7,7 +7,7 @@ export default function Marco({ children }: { children: React.ReactNode }) {
     <a className="saltar" href="#contenido">Ir al contenido</a>
     <header className="cabecera"><div className="ancho">
       <Link href="/" aria-label={`${NEGOCIO.nombre}, inicio`}><Logo nombre={NEGOCIO.nombre} /></Link>
-      <nav aria-label="Principal">{MAQUINAS.map(m => <Link key={m.slug} href={`/maquinas/${m.slug}`}>{m.corto}</Link>)}<Link href="/entrega">Entrega</Link></nav>
+      <nav aria-label="Principal">{MAQUINAS.map(m => <Link key={m.slug} href={`/maquinas/${m.slug}`}>{m.corto}</Link>)}<Link href="/entrega">Entrega</Link><Link href="/guias">Guías</Link></nav>
       <Link className="boton" href="/reservar">Reservar</Link>
     </div></header>
     <main id="contenido">{children}</main>
@@ -15,7 +15,7 @@ export default function Marco({ children }: { children: React.ReactNode }) {
       <div><Logo nombre={NEGOCIO.nombre} /><p>Alquiler de máquinas de limpieza por 24 horas en {NEGOCIO.ciudad} y alrededores. Recogidas y entregas {HORARIO_TEXTO}.</p>
         <p>{NEGOCIO.telefono ? <a href={`tel:${NEGOCIO.telefono.replace(/\s/g, '')}`}>{NEGOCIO.telefono}</a> : 'Teléfono y dirección, próximamente.'}{NEGOCIO.direccion && <><br />{NEGOCIO.direccion}</>}{NEGOCIO.email && <><br /><a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a></>}</p></div>
       <nav aria-label="Máquinas"><strong>Máquinas</strong>{MAQUINAS.map(m => <Link key={m.slug} href={`/maquinas/${m.slug}`}>{m.nombre}</Link>)}</nav>
-      <nav aria-label="Información"><strong>Información</strong><Link href="/entrega">Entrega a domicilio</Link><Link href="/guia-limpiar-sofa">Cómo limpiar un sofá</Link><Link href="/condiciones">Condiciones de alquiler</Link><Link href="/privacidad">Privacidad</Link></nav>
+      <nav aria-label="Información"><strong>Información</strong><Link href="/entrega">Entrega a domicilio</Link><Link href="/guias">Guías de limpieza</Link><Link href="/condiciones">Condiciones de alquiler</Link><Link href="/privacidad">Privacidad</Link></nav>
     </div></footer>
   </>
 }

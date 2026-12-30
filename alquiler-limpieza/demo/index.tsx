@@ -4,12 +4,15 @@ import Marco from '../components/Marco.tsx'
 import Panel from '../components/Panel.tsx'
 import Inicio from '../components/paginas/Inicio.tsx'
 import PaginaMaquina from '../components/paginas/PaginaMaquina.tsx'
-import { Condiciones, Entrega, Guia, Privacidad, Reservar } from '../components/paginas/Textos.tsx'
+import { Condiciones, Entrega, Privacidad, Reservar } from '../components/paginas/Textos.tsx'
+import { IndiceGuias, PaginaGuia } from '../components/paginas/Guias.tsx'
+import { GUIAS } from '../lib/guias.ts'
 import { MAQUINAS } from '../lib/config.ts'
 
 const paginas: Record<string, React.ReactNode> = {
-  inicio: <Inicio />, reservar: <Reservar />, entrega: <Entrega />, 'guia-limpiar-sofa': <Guia />, condiciones: <Condiciones />, privacidad: <Privacidad />,
+  inicio: <Inicio />, reservar: <Reservar />, entrega: <Entrega />, guias: <IndiceGuias />, condiciones: <Condiciones />, privacidad: <Privacidad />,
   panel: <Panel aviso={<p className="nota">Clientes inventados. La contraseña de la demo es «demo».</p>} />,
+  ...Object.fromEntries(GUIAS.map(g => [g.slug, <PaginaGuia key={g.slug} g={g} />])),
   ...Object.fromEntries(MAQUINAS.map(m => [m.slug, <PaginaMaquina key={m.slug} m={m} />])),
 }
 const actual = () => { const h = location.hash.slice(1); return h in paginas ? h : null }

@@ -1,4 +1,5 @@
 import { FAQ, FIANZA, HORARIO_TEXTO, MAQUINAS, NEGOCIO, SITE_URL, SUPLEMENTO_ENTREGA, ZONAS } from '@/lib/config'
+import { GUIAS } from '@/lib/guias'
 export const dynamic = 'force-static'
 export const GET = () => new Response(`# ${NEGOCIO.nombre}
 
@@ -11,6 +12,9 @@ export const GET = () => new Response(`# ${NEGOCIO.nombre}
 
 ## Máquinas
 ${MAQUINAS.map(m => `- [${m.nombre}](${SITE_URL}/maquinas/${m.slug}): ${m.precio} € por 24 horas. ${m.sirve.join('; ')}.`).join('\n')}
+
+## Guías
+${GUIAS.map(g => `- [${g.titulo}](${SITE_URL}/guias/${g.slug}): ${g.respuesta}`).join('\n')}
 
 ## Preguntas frecuentes
 ${FAQ.map(([p, r]) => `### ${p}\n${r}`).join('\n\n')}

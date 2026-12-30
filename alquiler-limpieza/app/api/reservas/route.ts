@@ -1,3 +1,5 @@
+import { after } from 'next/server'
+import { avisar } from '@/lib/avisos'
 import { ahora } from '@/lib/fechas'
 import { OCUPADA, cuerpo, ip, json } from '@/lib/http'
 import { validarReserva } from '@/lib/reglas'
@@ -12,5 +14,6 @@ export async function POST(req: Request) {
   if (await pendientesDe(datos.telefono) >= 3) return json({ error: 'Ya tienes tres reservas sin confirmar con este teléfono. Espera a que te las confirmemos.' }, 429)
   const r = await crearReserva(datos, 'pendiente', t)
   if (!r) return json({ error: OCUPADA }, 409)
+  after(() => avisar(r))
   return json({ codigo: r.codigo, inicio: r.inicio, fin: r.fin, total: r.total, fianza: r.fianza, maquina: r.maquina, entrega: r.entrega, expira: r.expira }, 201)
 }

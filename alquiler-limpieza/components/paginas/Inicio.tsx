@@ -32,7 +32,7 @@ export default function Inicio() {
     </div></section>
     <section className="banda cielo"><div className="ancho partido">
       <div><h2>Entregamos en Málaga y alrededores</h2><p>Llevamos la máquina a {ZONAS.slice(0, -1).join(', ')} y {ZONAS.at(-1)}. ¿Vives en otro sitio? Puedes venir a recogerla.</p><p><Link href="/entrega">Cómo funciona la entrega</Link></p></div>
-      <div><h2>¿Primera vez con una de estas?</h2><p>No hace falta experiencia. Lee antes qué telas admiten agua, cuánto tarda en secar y qué error deja cercos.</p><p><Link href="/guia-limpiar-sofa">Guía para limpiar un sofá en casa</Link></p></div>
+      <div><h2>¿Primera vez con una de estas?</h2><p>No hace falta experiencia. Lee antes qué telas admiten agua, cuánto tarda en secar y qué error deja cercos.</p><p><Link href="/guias/limpiar-sofa">Guía para limpiar un sofá en casa</Link> · <Link href="/guias">Todas las guías</Link></p></div>
     </div></section>
     <section className="banda"><div className="ancho"><h2>Preguntas frecuentes</h2><Preguntas lista={FAQ} /></div></section>
   </>

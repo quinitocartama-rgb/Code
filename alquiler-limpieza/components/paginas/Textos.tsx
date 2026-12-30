@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FIANZA, HORARIO_TEXTO, HORAS_PENDIENTE, NEGOCIO, SUPLEMENTO_ENTREGA, ZONAS, maquina } from '../../lib/config.ts'
+import { FIANZA, HORARIO_TEXTO, HORAS_PENDIENTE, NEGOCIO, SUPLEMENTO_ENTREGA, ZONAS } from '../../lib/config.ts'
 import Reserva from '../Reserva.tsx'
 
 const Texto = ({ titulo, entrada, children }: { titulo: string; entrada: string; children: React.ReactNode }) => <>
@@ -16,15 +16,6 @@ export const Entrega = () => <Texto titulo="Alquiler de máquinas de limpieza a 
   <p>A las 24 horas volvemos, la revisamos contigo y te devolvemos los {FIANZA} € si está en perfecto estado.</p>
   <p><Link className="boton grande" href="/reservar">Reservar con entrega</Link></p></Texto>
 
-export const Guia = () => { const m = maquina('limpiadora-sofas')!; return <Texto titulo="Cómo limpiar un sofá de tela en casa con máquina" entrada="Aspira en seco, prueba en una zona oculta, pulveriza agua con detergente y extráela al momento. Un sofá de tres plazas lleva entre una y dos horas, y suele tardar de 4 a 8 en secar.">
-  <h2>Mira primero la etiqueta</h2><p>Muchos sofás llevan una letra que dice cómo se pueden limpiar:</p>
-  <table className="precios"><tbody><tr><th scope="row">W</th><td>Admite limpieza con agua</td></tr><tr><th scope="row">WS</th><td>Admite agua o disolvente</td></tr><tr><th scope="row">S</th><td>Solo disolvente. No uses la máquina</td></tr><tr><th scope="row">X</th><td>Solo aspirado. No uses la máquina</td></tr></tbody></table>
-  <p>Si no hay etiqueta, haz la prueba en una zona que no se vea y espera a que seque.</p>
-  <h2>Paso a paso</h2><ol className="pasos">{m.pasos.map(([t, x]) => <li key={t}><b>{t}</b>{x}</li>)}</ol>
-  <h2>Por qué salen cercos</h2><p>Casi siempre por mojar demasiado o por limpiar solo la mancha. Limpia el cojín entero, de costura a costura, y termina con varias pasadas solo de aspirado.</p>
-  <h2>¿Alquilar la máquina o llamar a un profesional?</h2><p>Alquilarla compensa si tienes tiempo y varias cosas que limpiar: en Málaga cuesta {m.precio} € por 24 horas y puedes hacer el sofá, los colchones y las sillas. Llama a un profesional si la tela es delicada, de cuero o de mucho valor.</p>
-  <p><Link className="boton grande" href="/maquinas/limpiadora-sofas">Alquilar la limpiadora de sofás</Link></p></Texto> }
-
 export const Condiciones = () => <Texto titulo="Condiciones de alquiler" entrada="Borrador pendiente de revisión legal. No lo publiques sin que lo vea un profesional.">
   <h2>Quién alquila</h2><p>{falta(NEGOCIO.titular, 'Titular')}, NIF {falta(NEGOCIO.nif, 'NIF')}, {falta(NEGOCIO.direccion, 'Dirección')}.</p>
   <h2>Reserva y pago</h2><p>La reserva queda firme cuando la confirmamos. Si no la confirmamos en {HORAS_PENDIENTE} horas, o antes de la hora de inicio, se anula sola. El alquiler y la fianza se pagan en efectivo al recibir la máquina.</p>
@@ -37,6 +28,6 @@ export const Privacidad = () => <Texto titulo="Política de privacidad" entrada=
   <h2>Responsable</h2><p>{falta(NEGOCIO.titular, 'Titular')}, NIF {falta(NEGOCIO.nif, 'NIF')}. Contacto: {falta(NEGOCIO.email, 'Correo')}.</p>
   <h2>Qué datos usamos y para qué</h2><p>Tu nombre, tu teléfono y, si pides entrega, tu dirección. Los usamos para gestionar el alquiler. La base legal es el contrato que haces con nosotros al reservar. También guardamos la dirección IP durante un día aproximadamente para evitar abusos.</p>
   <h2>Cuánto tiempo los guardamos</h2><p>Mientras dure el alquiler y, después, el tiempo que exijan las obligaciones legales y fiscales.</p>
-  <h2>Con quién los compartimos</h2><p>Con los proveedores que alojan la web y la base de datos: {falta('', 'Proveedores')}. No vendemos tus datos.</p>
+  <h2>Con quién los compartimos</h2><p>Con los proveedores que alojan la web y la base de datos: {falta('', 'Proveedores')}. Si tenemos avisos por Telegram, recibimos el código, la máquina y las fechas, nunca tu nombre ni tu teléfono. No vendemos tus datos.</p>
   <h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
   <h2>Cookies</h2><p>La web pública no usa cookies de publicidad ni de análisis. El panel privado usa una cookie técnica para mantener la sesión.</p></Texto>

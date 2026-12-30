@@ -41,7 +41,7 @@ export const MAQUINAS: Maquina[] = [
     descripcion: 'Alquila por 24 horas una máquina de inyección y extracción para limpiar sofás y colchones en Málaga. 25 € al día, pago en efectivo y reserva online.',
     entrada: 'Pulveriza agua con detergente dentro del tejido y la aspira al momento, con la suciedad. Saca lo que un aspirador normal no alcanza.',
     sirve: ['Sofás y sillones de tela', 'Colchones y canapés tapizados', 'Cabeceros y pufs'],
-    noSirve: 'No la uses en cuero, seda ni terciopelo delicado, ni en telas cuya etiqueta lleve una S o una X.',
+    noSirve: 'No la uses en cuero, seda ni terciopelo delicado, ni en telas cuya etiqueta lleve una S o una X. Tampoco en colchones viscoelásticos o de látex.',
     pasos: [
       ['Aspira en seco', 'Quita migas, pelo y polvo, también entre los cojines.'],
       ['Prueba en una zona oculta', 'Moja un trozo que no se vea y espera a que seque. Si el color no cambia, adelante.'],
